@@ -1,0 +1,94 @@
+[
+  {
+    "name": "theme_info",
+    "theme_name": "Zitoun",
+    "theme_version": "1.0.0",
+    "theme_author": "Zitoun Restaurant",
+    "theme_documentation_url": "",
+    "theme_support_url": ""
+  },
+  {
+    "name": "Restaurant Info",
+    "settings": [
+      {
+        "type": "text",
+        "id": "restaurant_name",
+        "label": "Restaurant Name",
+        "default": "ZITOUN"
+      },
+      {
+        "type": "text",
+        "id": "restaurant_tagline",
+        "label": "Tagline",
+        "default": "Authentic Moroccan Luxury · Est. 1998"
+      },
+      {
+        "type": "text",
+        "id": "restaurant_phone",
+        "label": "Phone Number",
+        "default": "+212 6 16 22 61 57"
+      },
+      {
+        "type": "text",
+        "id": "restaurant_email",
+        "label": "Email Address",
+        "default": "contact@zitoun-restaurant.ma"
+      },
+      {
+        "type": "textarea",
+        "id": "restaurant_address",
+        "label": "Address",
+        "default": "12 Rue de la Ménara, Guéliz\nRabat 10000, Morocco"
+      },
+      {
+        "type": "text",
+        "id": "restaurant_hours",
+        "label": "Opening Hours",
+        "default": "Daily 11:30 – 15:00 | 18:30 – 23:00"
+      }
+    ]
+  },
+  {
+    "name": "Social Media",
+    "settings": [
+      {
+        "type": "url",
+        "id": "social_instagram",
+        "label": "Instagram URL"
+      },
+      {
+        "type": "url",
+        "id": "social_facebook",
+        "label": "Facebook URL"
+      },
+      {
+        "type": "url",
+        "id": "social_tripadvisor",
+        "label": "TripAdvisor URL"
+      }
+    ]
+  },
+  {
+    "name": "Colors",
+    "settings": [
+      {
+        "type": "color",
+        "id": "color_gold",
+        "label": "Gold Accent",
+        "default": "#c9a84c"
+      },
+      {
+        "type": "color",
+        "id": "color_olive",
+        "label": "Olive Green",
+        "default": "#3a4228"
+      },
+      {
+        "type": "color",
+        "id": "color_charcoal",
+        "label": "Charcoal Dark",
+        "default": "#1c1c1c"
+      }
+    ]
+  }
+]

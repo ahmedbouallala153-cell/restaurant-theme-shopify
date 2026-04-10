@@ -1,0 +1,94 @@
+<section id="gallery" class="py-20 px-6">
+  <div class="max-w-6xl mx-auto">
+
+    <div class="text-center mb-10 reveal">
+      <span class="section-label" style="color:var(--gold-light)">{{ section.settings.label }}</span>
+      <h2 class="section-title light">{{ section.settings.heading }}</h2>
+    </div>
+
+    <!--
+      Gallery grid — blocks define each image.
+      The first block automatically spans 2 columns for visual rhythm.
+    -->
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
+      {% for block in section.blocks %}
+        {% assign span_class = '' %}
+        {% if block.settings.wide %}
+          {% assign span_class = 'col-span-2' %}
+        {% endif %}
+
+        <div class="gallery-item rounded-md {{ span_class }} h-{{ block.settings.height | default: '72' }} reveal reveal-delay-{{ forloop.index0 | modulo: 3 }}" {{ block.shopify_attributes }}>
+          {% if block.settings.image != blank %}
+            {{ block.settings.image | image_url: width: 900 | image_tag:
+                loading: 'lazy',
+                alt: block.settings.alt | default: 'Restaurant photo',
+                class: 'w-full h-full object-cover'
+            }}
+          {% else %}
+            <img
+              src="{{ block.settings.image_url | default: 'https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=900&q=80' }}"
+              alt="{{ block.settings.alt | default: 'Restaurant atmosphere' }}"
+              loading="lazy"
+              class="w-full h-full object-cover"
+            />
+          {% endif %}
+        </div>
+      {% endfor %}
+    </div>
+
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Gallery",
+  "settings": [
+    {
+      "type": "text",
+      "id": "label",
+      "label": "Section Label",
+      "default": "The Atmosphere"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Section Heading",
+      "default": "Every Corner Tells a Story"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "photo",
+      "name": "Photo",
+      "settings": [
+        { "type": "image_picker", "id": "image",     "label": "Photo",                        "info": "Upload via Shopify admin." },
+        { "type": "url",          "id": "image_url", "label": "Photo URL (fallback)" },
+        { "type": "text",         "id": "alt",       "label": "Alt text (accessibility)",     "default": "Restaurant photo" },
+        {
+          "type": "checkbox",
+          "id": "wide",
+          "label": "Wide (spans 2 columns)",
+          "default": false,
+          "info": "Enable for the first photo in a row to create visual variety."
+        },
+        {
+          "type": "select",
+          "id": "height",
+          "label": "Height",
+          "options": [
+            { "value": "60", "label": "Short (240px)" },
+            { "value": "72", "label": "Medium (288px)" },
+            { "value": "80", "label": "Tall (320px)" }
+          ],
+          "default": "72"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Gallery"
+    }
+  ]
+}
+{% endschema %}

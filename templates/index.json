@@ -1,0 +1,325 @@
+{
+  "sections": {
+
+    "hero": {
+      "type": "hero",
+      "settings": {
+        "badge_text": "Authentic Moroccan Luxury",
+        "heading": "Where Morocco",
+        "heading_italic": "Meets Elegance",
+        "subheading": "Timeless recipes. Soulful spices. An unforgettable table.",
+        "cta_primary": "Book a Table",
+        "cta_secondary": "Explore Menu"
+      }
+    },
+
+    "about": {
+      "type": "about",
+      "settings": {
+        "label": "Our Story",
+        "heading": "A Journey From the",
+        "heading_italic": "Heart of Marrakech",
+        "body_1": "Born in the labyrinthine souks of the Medina, Zitoun — Arabic for olive — has carried the warmth of Moroccan hospitality across generations. Our founders believed that a meal is not merely sustenance; it is a ceremony, a gathering, a story told through spice and smoke.",
+        "body_2": "Every dish is crafted from recipes guarded by our family since 1998, using hand-selected saffron from Taliouine, argan oil pressed in the Atlas foothills, and preserved lemons aged under the Moroccan sun. We bring l'art de vivre marocain to your table.",
+        "image_url": "https://images.unsplash.com/photo-1548550023-2bdb3c5beed7?w=900&q=85",
+        "stat_1_num": "25",
+        "stat_1_suffix": "+",
+        "stat_1_label": "Years of Craft",
+        "stat_2_num": "48",
+        "stat_2_suffix": "",
+        "stat_2_label": "Signature Dishes",
+        "stat_3_num": "12000",
+        "stat_3_suffix": "+",
+        "stat_3_label": "Happy Guests"
+      }
+    },
+
+    "menu": {
+      "type": "menu",
+      "settings": {
+        "label": "Our Cuisine",
+        "heading": "A Feast for All Senses",
+        "subheading": "Each plate tells a story woven with centuries-old tradition and the finest Moroccan ingredients."
+      },
+      "blocks": {
+        "dish-s1": {
+          "type": "dish",
+          "settings": {
+            "category": "starters",
+            "name": "Zaalouk",
+            "description": "Smoked aubergine & tomato salad, slow-roasted with cumin, coriander, and a drizzle of argan oil.",
+            "price": "85 MAD",
+            "badge": "Chef's Pick",
+            "image_url": "https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=600&q=80"
+          }
+        },
+        "dish-s2": {
+          "type": "dish",
+          "settings": {
+            "category": "starters",
+            "name": "Bastilla au Poulet",
+            "description": "Crispy warqa pastry layered with saffron chicken, toasted almonds, and a veil of cinnamon sugar.",
+            "price": "120 MAD",
+            "badge": "Signature",
+            "image_url": "https://images.unsplash.com/photo-1565557623262-b51c2513a641?w=600&q=80"
+          }
+        },
+        "dish-s3": {
+          "type": "dish",
+          "settings": {
+            "category": "starters",
+            "name": "Harira Royale",
+            "description": "Morocco's soul soup: lentils, chickpeas, tomato, fresh cilantro, and a whisper of ras el hanout.",
+            "price": "65 MAD",
+            "badge": "",
+            "image_url": "https://images.unsplash.com/photo-1476224203421-9ac39bcb3327?w=600&q=80"
+          }
+        },
+        "dish-m1": {
+          "type": "dish",
+          "settings": {
+            "category": "mains",
+            "name": "Tagine d'Agneau",
+            "description": "Slow-braised lamb shank with prunes, toasted almonds, honey, and a blend of seven spices.",
+            "price": "210 MAD",
+            "badge": "Best Seller",
+            "image_url": "https://images.unsplash.com/photo-1585937421612-70a008356fbe?w=600&q=80"
+          }
+        },
+        "dish-m2": {
+          "type": "dish",
+          "settings": {
+            "category": "mains",
+            "name": "Couscous Royal",
+            "description": "Hand-rolled semolina steamed three times, crowned with merguez, chicken, and seven seasonal vegetables.",
+            "price": "185 MAD",
+            "badge": "Friday Special",
+            "image_url": "https://images.unsplash.com/photo-1512058564366-18510be2db19?w=600&q=80"
+          }
+        },
+        "dish-m3": {
+          "type": "dish",
+          "settings": {
+            "category": "mains",
+            "name": "Poisson Chermoula",
+            "description": "Whole sea bass marinated in chermoula herbs, roasted over charcoal with preserved lemon and olives.",
+            "price": "195 MAD",
+            "badge": "",
+            "image_url": "https://images.unsplash.com/photo-1567620905732-2d1ec7ab7445?w=600&q=80"
+          }
+        },
+        "dish-d1": {
+          "type": "dish",
+          "settings": {
+            "category": "desserts",
+            "name": "Briouats au Miel",
+            "description": "Golden pastry filled with almond paste and orange blossom, kissed with warm wild honey.",
+            "price": "75 MAD",
+            "badge": "House Favourite",
+            "image_url": "https://images.unsplash.com/photo-1551024601-bec78aea704b?w=600&q=80"
+          }
+        },
+        "dish-d2": {
+          "type": "dish",
+          "settings": {
+            "category": "desserts",
+            "name": "Seffa Medfouna",
+            "description": "Vermicelli scented with rose water, dusted in powdered sugar and cinnamon, hiding slow-cooked chicken.",
+            "price": "90 MAD",
+            "badge": "",
+            "image_url": "https://images.unsplash.com/photo-1488477181946-6428a0291777?w=600&q=80"
+          }
+        },
+        "dish-d3": {
+          "type": "dish",
+          "settings": {
+            "category": "desserts",
+            "name": "Cornes de Gazelle",
+            "description": "Delicate crescent pastries filled with almond paste and argan oil — served with orange blossom cream.",
+            "price": "55 MAD",
+            "badge": "",
+            "image_url": "https://images.unsplash.com/photo-1464305795204-6f5bbfc7fb81?w=600&q=80"
+          }
+        },
+        "dish-dr1": {
+          "type": "dish",
+          "settings": {
+            "category": "drinks",
+            "name": "Atay — Mint Tea",
+            "description": "Poured high from a silver teapot: gunpowder green tea, fresh nana mint, and cane sugar. Pure theatre.",
+            "price": "35 MAD",
+            "badge": "Ceremonial",
+            "image_url": "https://images.unsplash.com/photo-1556679343-c7306c1976bc?w=600&q=80"
+          }
+        },
+        "dish-dr2": {
+          "type": "dish",
+          "settings": {
+            "category": "drinks",
+            "name": "Avocado Royale",
+            "description": "Creamy Moroccan avocado blended with fresh milk, orange blossom water, and a swirl of honey.",
+            "price": "45 MAD",
+            "badge": "",
+            "image_url": "https://images.unsplash.com/photo-1623065422902-30a2d299bbe4?w=600&q=80"
+          }
+        },
+        "dish-dr3": {
+          "type": "dish",
+          "settings": {
+            "category": "drinks",
+            "name": "Café Ras El Hanout",
+            "description": "Single-origin Moroccan coffee infused with ras el hanout spice blend and steamed saffron milk.",
+            "price": "40 MAD",
+            "badge": "",
+            "image_url": "https://images.unsplash.com/photo-1565958011703-44f9829ba187?w=600&q=80"
+          }
+        }
+      },
+      "block_order": [
+        "dish-s1", "dish-s2", "dish-s3",
+        "dish-m1", "dish-m2", "dish-m3",
+        "dish-d1", "dish-d2", "dish-d3",
+        "dish-dr1","dish-dr2","dish-dr3"
+      ]
+    },
+
+    "gallery": {
+      "type": "gallery",
+      "settings": {
+        "label": "The Atmosphere",
+        "heading": "Every Corner Tells a Story"
+      },
+      "blocks": {
+        "photo-1": {
+          "type": "photo",
+          "settings": {
+            "image_url": "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=900&q=80",
+            "alt": "Restaurant interior",
+            "wide": true,
+            "height": "72"
+          }
+        },
+        "photo-2": {
+          "type": "photo",
+          "settings": {
+            "image_url": "https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=600&q=80",
+            "alt": "Fine dining plating",
+            "wide": false,
+            "height": "72"
+          }
+        },
+        "photo-3": {
+          "type": "photo",
+          "settings": {
+            "image_url": "https://images.unsplash.com/photo-1600891964092-4316c288032e?w=600&q=80",
+            "alt": "Chef at work",
+            "wide": false,
+            "height": "72"
+          }
+        },
+        "photo-4": {
+          "type": "photo",
+          "settings": {
+            "image_url": "https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=600&q=80",
+            "alt": "Restaurant ambiance",
+            "wide": false,
+            "height": "60"
+          }
+        },
+        "photo-5": {
+          "type": "photo",
+          "settings": {
+            "image_url": "https://images.unsplash.com/photo-1551218808-94e220e084d2?w=600&q=80",
+            "alt": "Moroccan lanterns",
+            "wide": false,
+            "height": "60"
+          }
+        },
+        "photo-6": {
+          "type": "photo",
+          "settings": {
+            "image_url": "https://images.unsplash.com/photo-1493770348161-369560ae357d?w=900&q=80",
+            "alt": "Moroccan food spread",
+            "wide": true,
+            "height": "60"
+          }
+        }
+      },
+      "block_order": ["photo-1","photo-2","photo-3","photo-4","photo-5","photo-6"]
+    },
+
+    "testimonials": {
+      "type": "testimonials",
+      "settings": {
+        "label": "Guest Reviews",
+        "heading": "What Our Guests Say"
+      },
+      "blocks": {
+        "review-1": {
+          "type": "review",
+          "settings": {
+            "rating": 5,
+            "review": "The lamb tagine transported me straight to Marrakech. The spicing was impeccable — complex yet perfectly balanced. Easily the finest Moroccan dining I've experienced outside Morocco.",
+            "reviewer_name": "Isabelle Fontaine",
+            "reviewer_origin": "Paris, France"
+          }
+        },
+        "review-2": {
+          "type": "review",
+          "settings": {
+            "rating": 5,
+            "review": "From the moment the mint tea was poured — theatrically, from a great height — I knew this was special. The bastilla was extraordinary. We've booked again for next month.",
+            "reviewer_name": "James & Sarah Whitfield",
+            "reviewer_origin": "London, UK"
+          }
+        },
+        "review-3": {
+          "type": "review",
+          "settings": {
+            "rating": 5,
+            "review": "Zitoun is an experience, not just a meal. The décor, the aromas, the impeccable service — every detail speaks of love for Moroccan culture. The couscous royal was a revelation.",
+            "reviewer_name": "Mehdi Al-Rashid",
+            "reviewer_origin": "Dubai, UAE"
+          }
+        }
+      },
+      "block_order": ["review-1","review-2","review-3"]
+    },
+
+    "booking": {
+      "type": "booking",
+      "settings": {
+        "label": "Reserve Your Evening",
+        "heading": "Book a Table",
+        "subheading": "Secure your seat for an unforgettable Moroccan dining experience. Your reservation is sent instantly to us via WhatsApp.",
+        "form_note": "Upon submitting, you will be redirected to WhatsApp to confirm your reservation directly with our team. A confirmation email will also be sent to your inbox automatically.",
+        "submit_text": "Send Reservation via WhatsApp",
+        "whatsapp_number": "212616226157",
+        "emailjs_service_id": "",
+        "emailjs_template_id": "",
+        "emailjs_public_key": ""
+      }
+    },
+
+    "contact-map": {
+      "type": "contact-map",
+      "settings": {
+        "label": "Find Us",
+        "heading": "Our Location",
+        "invite_text": "Come Share Our Table",
+        "maps_embed_url": "https://maps.google.com/maps?q=33.9935556,-6.8574444&hl=en&z=17&output=embed"
+      }
+    }
+
+  },
+
+  "order": [
+    "hero",
+    "about",
+    "menu",
+    "gallery",
+    "testimonials",
+    "booking",
+    "contact-map"
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "general": {
+    "password_page": {
+      "password_prompt": "Enter password to access this page",
+      "login_form_heading": "Enter store password",
+      "login_form_password_label": "Password",
+      "login_form_password_placeholder": "Your password",
+      "login_form_submit": "Enter",
+      "powered_by_shopify_html": "This shop is powered by {{shopify}}"
+    },
+    "meta": {
+      "tags": "Tagged with",
+      "page": "Page"
+    }
+  },
+  "404": {
+    "title": "Page not found",
+    "subtext": "The page you requested does not exist.",
+    "link": "Continue shopping"
+  },
+  "cart": {
+    "general": {
+      "title": "Shopping Cart",
+      "empty": "Your cart is currently empty.",
+      "continue_shopping": "Continue shopping",
+      "checkout": "Check out",
+      "subtotal": "Subtotal"
+    }
+  },
+  "sections": {
+    "header": {
+      "reserve": "Reserve a Table"
+    }
+  }
+}

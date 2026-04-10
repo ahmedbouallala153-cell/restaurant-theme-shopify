@@ -1,0 +1,155 @@
+<section id="menu" class="py-28 px-6">
+  <div class="max-w-6xl mx-auto">
+
+    <!-- Section header -->
+    <div class="text-center mb-16 reveal">
+      <span class="section-label">{{ section.settings.label }}</span>
+      <h2 class="section-title light mb-4">{{ section.settings.heading }}</h2>
+      <p class="font-cormorant text-white/55 text-xl font-light max-w-xl mx-auto">
+        {{ section.settings.subheading }}
+      </p>
+    </div>
+
+    <!-- Category tabs -->
+    <div class="menu-tabs reveal reveal-delay-1 mb-12" role="tablist" aria-label="Menu categories">
+      <button class="menu-tab active" data-tab="starters" role="tab" aria-selected="true"  aria-controls="menu-starters">Starters</button>
+      <button class="menu-tab"        data-tab="mains"    role="tab" aria-selected="false" aria-controls="menu-mains">Main Courses</button>
+      <button class="menu-tab"        data-tab="desserts" role="tab" aria-selected="false" aria-controls="menu-desserts">Desserts</button>
+      <button class="menu-tab"        data-tab="drinks"   role="tab" aria-selected="false" aria-controls="menu-drinks">Drinks</button>
+    </div>
+
+    <!-- Dish grid per category (Liquid loop filters blocks by category) -->
+    {% assign categories = "starters,mains,desserts,drinks" | split: "," %}
+
+    {% for cat in categories %}
+      <div
+        id="menu-{{ cat }}"
+        class="menu-category {% if forloop.first %}active{% endif %} grid sm:grid-cols-2 lg:grid-cols-3 gap-7"
+        role="tabpanel"
+        aria-labelledby="tab-{{ cat }}"
+      >
+        {% assign delay = 0 %}
+        {% for block in section.blocks %}
+          {% if block.settings.category == cat %}
+            {% assign delay_class = '' %}
+            {% case delay %}
+              {% when 1 %}{% assign delay_class = 'reveal-delay-1' %}
+              {% when 2 %}{% assign delay_class = 'reveal-delay-2' %}
+            {% endcase %}
+
+            <article class="dish-card reveal {{ delay_class }}" {{ block.shopify_attributes }}>
+
+              <!-- Dish image -->
+              <div class="dish-img-wrapper">
+                {% if block.settings.image != blank %}
+                  {{ block.settings.image | image_url: width: 600 | image_tag:
+                      loading: 'lazy',
+                      alt: block.settings.name,
+                      class: 'w-full h-full object-cover'
+                  }}
+                {% else %}
+                  <img
+                    src="{{ block.settings.image_url | default: 'https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=600&q=80' }}"
+                    alt="{{ block.settings.name }}"
+                    loading="lazy"
+                    class="w-full h-full object-cover"
+                  />
+                {% endif %}
+
+                {% if block.settings.badge != blank %}
+                  <span class="dish-img-badge">{{ block.settings.badge }}</span>
+                {% endif %}
+              </div>
+
+              <!-- Dish info -->
+              <div class="dish-body">
+                <h3 class="dish-name">{{ block.settings.name }}</h3>
+                <p class="dish-desc">{{ block.settings.description }}</p>
+                <div class="dish-footer">
+                  <span class="dish-price">{{ block.settings.price }}</span>
+                  <button
+                    class="dish-order-btn"
+                    onclick="document.getElementById('booking').scrollIntoView({behavior:'smooth'})"
+                    aria-label="Reserve to order {{ block.settings.name }}"
+                  >
+                    Reserve
+                  </button>
+                </div>
+              </div>
+            </article>
+
+            {% assign delay = delay | plus: 1 %}
+            {% if delay > 2 %}{% assign delay = 0 %}{% endif %}
+          {% endif %}
+        {% endfor %}
+
+        <!-- Empty state if no dishes in this category -->
+        {% assign cat_dishes = section.blocks | where: "settings.category", cat %}
+        {% if cat_dishes.size == 0 %}
+          <div class="col-span-full text-center py-20 text-white/30 font-cormorant text-xl italic">
+            Coming soon…
+          </div>
+        {% endif %}
+
+      </div>
+    {% endfor %}
+
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Menu",
+  "settings": [
+    {
+      "type": "text",
+      "id": "label",
+      "label": "Section Label",
+      "default": "Our Cuisine"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Section Heading",
+      "default": "A Feast for All Senses"
+    },
+    {
+      "type": "textarea",
+      "id": "subheading",
+      "label": "Section Subheading",
+      "default": "Each plate tells a story woven with centuries-old tradition and the finest Moroccan ingredients."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "dish",
+      "name": "Dish",
+      "settings": [
+        {
+          "type": "select",
+          "id": "category",
+          "label": "Category",
+          "options": [
+            { "value": "starters",  "label": "Starters" },
+            { "value": "mains",     "label": "Main Courses" },
+            { "value": "desserts",  "label": "Desserts" },
+            { "value": "drinks",    "label": "Drinks" }
+          ],
+          "default": "starters"
+        },
+        { "type": "text",         "id": "name",        "label": "Dish Name",                "default": "Dish Name" },
+        { "type": "textarea",     "id": "description", "label": "Description",              "default": "A short, evocative description of the dish." },
+        { "type": "text",         "id": "price",       "label": "Price (e.g. 85 MAD)",      "default": "85 MAD" },
+        { "type": "text",         "id": "badge",       "label": "Badge (optional — e.g. Chef's Pick)", "default": "" },
+        { "type": "image_picker", "id": "image",       "label": "Dish Image",               "info": "Upload via Shopify admin. Overrides URL below." },
+        { "type": "url",          "id": "image_url",   "label": "Dish Image URL (fallback)" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Menu"
+    }
+  ]
+}
+{% endschema %}

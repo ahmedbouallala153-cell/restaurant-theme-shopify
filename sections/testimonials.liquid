@@ -1,0 +1,96 @@
+<section id="testimonials" class="py-28 px-6">
+  <div class="max-w-5xl mx-auto">
+
+    <div class="text-center mb-14 reveal">
+      <span class="section-label">{{ section.settings.label }}</span>
+      <h2 class="section-title mb-3">{{ section.settings.heading }}</h2>
+    </div>
+
+    <div class="grid md:grid-cols-3 gap-7">
+      {% for block in section.blocks %}
+        <blockquote class="testimonial-card reveal reveal-delay-{{ forloop.index0 | modulo: 3 }}" {{ block.shopify_attributes }}>
+
+          <!-- Stars -->
+          <div class="flex gap-1" aria-label="{{ block.settings.rating }} out of 5 stars">
+            {% for i in (1..5) %}
+              {% if i <= block.settings.rating %}
+                <span class="star" aria-hidden="true">★</span>
+              {% else %}
+                <span class="star" style="opacity:0.25" aria-hidden="true">★</span>
+              {% endif %}
+            {% endfor %}
+          </div>
+
+          <p class="testimonial-text">{{ block.settings.review }}</p>
+
+          <footer>
+            <cite class="not-italic">
+              <p class="testimonial-author">{{ block.settings.reviewer_name }}</p>
+              <p class="testimonial-origin">{{ block.settings.reviewer_origin }}</p>
+            </cite>
+          </footer>
+
+        </blockquote>
+      {% endfor %}
+    </div>
+
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Testimonials",
+  "settings": [
+    {
+      "type": "text",
+      "id": "label",
+      "label": "Section Label",
+      "default": "Guest Reviews"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Section Heading",
+      "default": "What Our Guests Say"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "review",
+      "name": "Review",
+      "settings": [
+        {
+          "type": "range",
+          "id": "rating",
+          "label": "Star Rating",
+          "min": 1, "max": 5, "step": 1,
+          "default": 5
+        },
+        {
+          "type": "textarea",
+          "id": "review",
+          "label": "Review Text",
+          "default": "An extraordinary dining experience. The flavors were sublime."
+        },
+        {
+          "type": "text",
+          "id": "reviewer_name",
+          "label": "Reviewer Name",
+          "default": "Guest Name"
+        },
+        {
+          "type": "text",
+          "id": "reviewer_origin",
+          "label": "City, Country",
+          "default": "Casablanca, Morocco"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Testimonials"
+    }
+  ]
+}
+{% endschema %}

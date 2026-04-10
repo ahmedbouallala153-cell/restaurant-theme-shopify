@@ -1,0 +1,158 @@
+<section id="contact" class="py-28 px-6">
+  <div class="max-w-6xl mx-auto">
+
+    <div class="text-center mb-16 reveal">
+      <span class="section-label">{{ section.settings.label }}</span>
+      <h2 class="section-title mb-3">{{ section.settings.heading }}</h2>
+    </div>
+
+    <div class="grid md:grid-cols-2 gap-14 items-start">
+
+      <!-- Contact information -->
+      <div class="reveal">
+        <h3 class="font-display text-2xl text-charcoal mb-8">{{ section.settings.invite_text }}</h3>
+
+        <div class="flex flex-col gap-7">
+
+          <!-- Address -->
+          <div class="contact-info-item">
+            <div class="contact-icon" aria-hidden="true">
+              <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/>
+              </svg>
+            </div>
+            <div>
+              <p class="contact-info-label">Address</p>
+              <p class="text-charcoal font-medium">{{ settings.restaurant_address | newline_to_br }}</p>
+            </div>
+          </div>
+
+          <!-- Phone -->
+          <div class="contact-info-item">
+            <div class="contact-icon" aria-hidden="true">
+              <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.8 19.79 19.79 0 01.01 1.18a2 2 0 012-2.18h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 6.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 14.92z"/>
+              </svg>
+            </div>
+            <div>
+              <p class="contact-info-label">Reservations</p>
+              <a href="tel:{{ settings.restaurant_phone | remove: ' ' }}" class="text-charcoal font-medium hover:text-gold-dark transition-colors">
+                {{ settings.restaurant_phone }}
+              </a>
+            </div>
+          </div>
+
+          <!-- Email -->
+          <div class="contact-info-item">
+            <div class="contact-icon" aria-hidden="true">
+              <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+                <polyline points="22,6 12,13 2,6"/>
+              </svg>
+            </div>
+            <div>
+              <p class="contact-info-label">Email</p>
+              <a href="mailto:{{ settings.restaurant_email }}" class="text-charcoal font-medium hover:text-gold-dark transition-colors">
+                {{ settings.restaurant_email }}
+              </a>
+            </div>
+          </div>
+
+          <!-- Hours -->
+          <div class="contact-info-item">
+            <div class="contact-icon" aria-hidden="true">
+              <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>
+              </svg>
+            </div>
+            <div>
+              <p class="contact-info-label">Opening Hours</p>
+              <p class="text-charcoal font-medium">Monday – Sunday</p>
+              <p class="text-gray-500 text-sm mt-0.5">{{ settings.restaurant_hours }}</p>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Social links -->
+        <div class="flex gap-3 mt-10">
+          {% if settings.social_instagram != blank %}
+            <a href="{{ settings.social_instagram }}" class="social-btn" aria-label="Follow us on Instagram" target="_blank" rel="noopener">
+          {% else %}
+            <a href="#" class="social-btn" aria-label="Instagram">
+          {% endif %}
+              <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
+                <circle cx="12" cy="12" r="4"/>
+                <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/>
+              </svg>
+            </a>
+
+          {% if settings.social_facebook != blank %}
+            <a href="{{ settings.social_facebook }}" class="social-btn" aria-label="Follow us on Facebook" target="_blank" rel="noopener">
+          {% else %}
+            <a href="#" class="social-btn" aria-label="Facebook">
+          {% endif %}
+              <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/>
+              </svg>
+            </a>
+
+          {% if settings.social_tripadvisor != blank %}
+            <a href="{{ settings.social_tripadvisor }}" class="social-btn" aria-label="See us on TripAdvisor" target="_blank" rel="noopener">
+          {% else %}
+            <a href="#" class="social-btn" aria-label="TripAdvisor">
+          {% endif %}
+              <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/>
+              </svg>
+            </a>
+        </div>
+
+      </div>
+
+      <!-- Google Maps embed -->
+      <div class="reveal reveal-delay-2">
+        <div class="map-wrapper">
+          <iframe
+            src="{{ section.settings.maps_embed_url }}"
+            width="100%"
+            height="420"
+            style="border:0; display:block;"
+            allowfullscreen=""
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            title="{{ settings.restaurant_name }} Location"
+          ></iframe>
+        </div>
+        <p class="text-xs text-gray-400 mt-3 text-center tracking-wide">
+          {{ settings.restaurant_address | split: newline | first }}
+        </p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Contact & Map",
+  "settings": [
+    { "type": "text",     "id": "label",       "label": "Section Label",  "default": "Find Us" },
+    { "type": "text",     "id": "heading",     "label": "Section Heading","default": "Our Location" },
+    { "type": "text",     "id": "invite_text", "label": "Invite Heading", "default": "Come Share Our Table" },
+    {
+      "type": "textarea",
+      "id": "maps_embed_url",
+      "label": "Google Maps Embed URL",
+      "info": "Paste only the src URL from the Google Maps embed code (not the full iframe). Go to Google Maps → Share → Embed a map → copy the src='...' value.",
+      "default": "https://maps.google.com/maps?q=33.9935556,-6.8574444&hl=en&z=17&output=embed"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Contact & Map"
+    }
+  ]
+}
+{% endschema %}

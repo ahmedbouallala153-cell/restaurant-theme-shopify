@@ -1,0 +1,70 @@
+<nav id="navbar" class="flex items-center justify-between" role="navigation" aria-label="Main navigation">
+
+  <!-- Logo -->
+  <a href="{{ routes.root_url }}" class="flex items-center gap-3 z-10" aria-label="{{ section.settings.restaurant_name }}">
+    <svg width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+      <circle cx="16" cy="16" r="15" stroke="#c9a84c" stroke-width="1"/>
+      <path d="M16 4 C16 4 10 10 10 17 C10 21 12.5 24 16 24 C19.5 24 22 21 22 17 C22 10 16 4 16 4Z" fill="#c9a84c" opacity="0.8"/>
+      <path d="M16 8 C16 8 13 13 13 17 C13 19.5 14.3 21 16 21 C17.7 21 19 19.5 19 17 C19 13 16 8 16 8Z" fill="#3a4228"/>
+    </svg>
+    <span class="font-display text-white text-xl tracking-widest">
+      {{ section.settings.restaurant_name | default: shop.name }}
+    </span>
+  </a>
+
+  <!-- Desktop navigation links -->
+  <ul class="hidden md:flex items-center gap-8 list-none" role="list">
+    <li><a href="#about"        class="nav-link" data-section="about">About</a></li>
+    <li><a href="#menu"         class="nav-link" data-section="menu">Menu</a></li>
+    <li><a href="#gallery"      class="nav-link" data-section="gallery">Gallery</a></li>
+    <li><a href="#testimonials" class="nav-link" data-section="testimonials">Reviews</a></li>
+    <li><a href="#contact"      class="nav-link" data-section="contact">Contact</a></li>
+  </ul>
+
+  <!-- Reserve CTA + hamburger -->
+  <div class="flex items-center gap-5">
+    <a href="#booking" class="hidden md:inline-flex btn-gold text-xs">
+      Reserve a Table
+    </a>
+    <button
+      id="menu-toggle"
+      class="md:hidden flex flex-col gap-[5px] p-1 z-10"
+      aria-label="Toggle navigation menu"
+      aria-expanded="false"
+      aria-controls="mobile-nav"
+    >
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- Mobile nav drawer -->
+<nav id="mobile-nav" aria-label="Mobile navigation" aria-hidden="true">
+  <a href="#about"        class="font-display text-white text-2xl italic hover:text-gold-light transition-colors">About</a>
+  <a href="#menu"         class="font-display text-white text-2xl italic hover:text-gold-light transition-colors">Menu</a>
+  <a href="#gallery"      class="font-display text-white text-2xl italic hover:text-gold-light transition-colors">Gallery</a>
+  <a href="#testimonials" class="font-display text-white text-2xl italic hover:text-gold-light transition-colors">Reviews</a>
+  <a href="#contact"      class="font-display text-white text-2xl italic hover:text-gold-light transition-colors">Contact</a>
+  <a href="#booking"      class="btn-gold mt-4 justify-center">Reserve a Table</a>
+  <div class="mt-auto pt-8 border-t border-white/10">
+    <p class="text-white/30 text-xs tracking-widest">{{ section.settings.restaurant_name | upcase }}</p>
+    <p class="text-gold text-xs mt-1">{{ settings.restaurant_tagline }}</p>
+  </div>
+</nav>
+
+{% schema %}
+{
+  "name": "Header",
+  "class": "shopify-section-header",
+  "settings": [
+    {
+      "type": "text",
+      "id": "restaurant_name",
+      "label": "Restaurant Name",
+      "default": "ZITOUN"
+    }
+  ]
+}
+{% endschema %}

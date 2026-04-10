@@ -1,0 +1,95 @@
+<footer class="py-16 px-6">
+  <div class="max-w-6xl mx-auto">
+
+    <!-- Top row -->
+    <div class="flex flex-col md:flex-row items-center justify-between gap-8 pb-10 border-b border-white/10">
+
+      <!-- Logo + tagline -->
+      <div class="flex items-center gap-3">
+        <svg width="36" height="36" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+          <circle cx="16" cy="16" r="15" stroke="#c9a84c" stroke-width="1"/>
+          <path d="M16 4 C16 4 10 10 10 17 C10 21 12.5 24 16 24 C19.5 24 22 21 22 17 C22 10 16 4 16 4Z" fill="#c9a84c" opacity="0.8"/>
+          <path d="M16 8 C16 8 13 13 13 17 C13 19.5 14.3 21 16 21 C17.7 21 19 19.5 19 17 C19 13 16 8 16 8Z" fill="#3a4228"/>
+        </svg>
+        <div>
+          <span class="font-display text-white text-xl tracking-widest block">{{ section.settings.restaurant_name | default: shop.name }}</span>
+          <span class="text-gold text-xs tracking-widest">MOROCCAN RESTAURANT</span>
+        </div>
+      </div>
+
+      <!-- Nav links -->
+      <nav class="flex flex-wrap justify-center gap-6" aria-label="Footer navigation">
+        <a href="#about"        class="footer-link">About</a>
+        <a href="#menu"         class="footer-link">Menu</a>
+        <a href="#gallery"      class="footer-link">Gallery</a>
+        <a href="#testimonials" class="footer-link">Reviews</a>
+        <a href="#contact"      class="footer-link">Contact</a>
+        <a href="#booking"      class="footer-link">Reserve</a>
+      </nav>
+
+      <!-- Social icons -->
+      <div class="flex gap-3">
+        {% if settings.social_instagram != blank %}
+          <a href="{{ settings.social_instagram }}" class="social-btn" aria-label="Instagram" target="_blank" rel="noopener">
+            <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+              <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
+              <circle cx="12" cy="12" r="4"/>
+              <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/>
+            </svg>
+          </a>
+        {% else %}
+          <a href="#" class="social-btn" aria-label="Instagram">
+            <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+              <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
+              <circle cx="12" cy="12" r="4"/>
+              <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/>
+            </svg>
+          </a>
+        {% endif %}
+
+        {% if settings.social_facebook != blank %}
+          <a href="{{ settings.social_facebook }}" class="social-btn" aria-label="Facebook" target="_blank" rel="noopener">
+        {% else %}
+          <a href="#" class="social-btn" aria-label="Facebook">
+        {% endif %}
+            <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/>
+            </svg>
+          </a>
+
+        {% if settings.social_tripadvisor != blank %}
+          <a href="{{ settings.social_tripadvisor }}" class="social-btn" aria-label="TripAdvisor" target="_blank" rel="noopener">
+        {% else %}
+          <a href="#" class="social-btn" aria-label="TripAdvisor">
+        {% endif %}
+            <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/>
+            </svg>
+          </a>
+      </div>
+    </div>
+
+    <!-- Bottom row -->
+    <div class="flex flex-col md:flex-row items-center justify-between gap-4 pt-8 text-center md:text-left">
+      <p class="text-white/30 text-xs tracking-wide">
+        &copy; {{ 'now' | date: '%Y' }} {{ section.settings.restaurant_name | default: shop.name }}. All rights reserved.
+      </p>
+      <p class="text-white/20 text-xs">Crafted with passion &amp; a touch of saffron</p>
+    </div>
+
+  </div>
+</footer>
+
+{% schema %}
+{
+  "name": "Footer",
+  "settings": [
+    {
+      "type": "text",
+      "id": "restaurant_name",
+      "label": "Restaurant Name",
+      "default": "ZITOUN"
+    }
+  ]
+}
+{% endschema %}

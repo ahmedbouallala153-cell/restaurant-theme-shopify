@@ -1,0 +1,17 @@
+{
+  "current": {
+    "restaurant_name": "ZITOUN",
+    "restaurant_tagline": "Authentic Moroccan Luxury · Est. 1998",
+    "restaurant_phone": "+212 6 16 22 61 57",
+    "restaurant_email": "contact@zitoun-restaurant.ma",
+    "restaurant_address": "12 Rue de la Ménara, Guéliz\nRabat 10000, Morocco",
+    "restaurant_hours": "Daily 11:30 – 15:00 | 18:30 – 23:00",
+    "social_instagram": "",
+    "social_facebook": "",
+    "social_tripadvisor": "",
+    "color_gold": "#c9a84c",
+    "color_olive": "#3a4228",
+    "color_charcoal": "#1c1c1c"
+  },
+  "presets": {}
+}

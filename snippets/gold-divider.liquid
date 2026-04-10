@@ -1,0 +1,16 @@
+{% comment %}
+  Renders the decorative gold star divider.
+  Usage: {% render 'gold-divider' %}
+  Optional: {% render 'gold-divider', align: 'left' %}
+{% endcomment %}
+
+{% assign divider_class = 'justify-center' %}
+{% if align == 'left' %}
+  {% assign divider_class = 'justify-start' %}
+{% endif %}
+
+<div class="gold-divider {{ divider_class }}">
+  <svg width="14" height="14" viewBox="0 0 14 14" fill="var(--gold)" aria-hidden="true">
+    <path d="M7 0L8.57 4.9L14 5.29L10.08 8.31L11.53 13.27L7 10.5L2.47 13.27L3.92 8.31L0 5.29L5.43 4.9Z"/>
+  </svg>
+</div>
